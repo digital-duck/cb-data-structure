@@ -45,7 +45,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="adjacency-list">Adjacency List</h2>
 <p>An <strong>adjacency list</strong> represents a graph with $n$ vertices and $m$ edges as an array <code>adj</code> of $n$ lists. The list <code>adj[i]</code> holds every vertex $j$ for which $(i,j)$ is an edge. The representation is vertex-centric, because each vertex stores its own neighbors. For an undirected graph, each edge $\{i,j\}$ appears twice, once in <code>adj[i]</code> and once in <code>adj[j]</code>. For a directed graph, it appears once, in the list of its tail.</p>
 <p><strong>Costs.</strong> Let $\deg(i)$ be the length of <code>adj[i]</code>.</p>
-<p>| Operation | Cost | |---|---| | <code>add_edge(i, j)</code> | $O(1)$ (append to <code>adj[i]</code>) | | <code>has_edge(i, j)</code> | $O(\deg(i))$ (scan <code>adj[i]</code>) | | <code>remove_edge(i, j)</code> | $O(\deg(i))$ (find, then delete) | | Space | $O(n+m)$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Operation</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Cost</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>add_edge(i, j)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$ (append to <code>adj[i]</code>)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>has_edge(i, j)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\deg(i))$ (scan <code>adj[i]</code>)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>remove_edge(i, j)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\deg(i))$ (find, then delete)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Space</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n+m)$</td>
+    </tr>
+  </tbody>
+</table>
 <p>The space bound holds because there are $n$ list headers and the lists hold $\sum_i \deg(i)$ entries in total. That sum is $m$ for a directed graph and $2m$ for an undirected one. An adjacency matrix needs $\Theta(n^2)$ space, so the list wins on sparse graphs, where $m \ll n^2$.</p>
 <p><strong>Worked example.</strong> Take the undirected graph on vertices $0,\dots,3$ with edges $\{0,1\},\{0,2\},\{1,2\},\{2,3\}$.</p>
 <pre><code>n = 4

@@ -59,7 +59,32 @@ $$
 \sum_{j\ne i}\frac{1}{|i-j|+1}\le 2H_n-2=O(\log n).
 $$
 <p><strong>策略选择。</strong></p>
-<p>| 策略 | 保证类型 | 特点 | |---|---|---| | 随机化(Treap) | 期望 $O(\log n)$ | 代码简短,依赖随机数 | | 部分重建(替罪羊树) | 摊还 $O(\log n)$ | 无需额外存储平衡信息 | | 非二叉模拟(红黑树) | 最坏 $O(\log n)$ | 实现复杂,保证最强 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">策略</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">保证类型</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">特点</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">随机化(Treap)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">期望 $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">代码简短,依赖随机数</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">部分重建(替罪羊树)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">摊还 $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">无需额外存储平衡信息</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">非二叉模拟(红黑树)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">最坏 $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">实现复杂,保证最强</td>
+    </tr>
+  </tbody>
+</table>
 <p>当需要严格的最坏情况延迟(如实时系统)时选红黑树;追求实现简洁且可接受概率保证时选 Treap;内存紧张时可考虑替罪羊树。</p>
 <pre class="mermaid">flowchart TD
     A[二叉搜索树退化风险] --> B[随机化]

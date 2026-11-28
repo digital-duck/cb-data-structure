@@ -44,7 +44,37 @@ section:first-of-type{border-top:none;padding-top:0}
   <main>
     <h2 id="队列">队列</h2>
 <p><strong>定义。</strong> 队列(queue)是一种遵循<strong>先进先出</strong>(FIFO, First-In-First-Out)原则的线性集合:元素只能从<strong>队尾</strong>加入(入队, enqueue),只能从<strong>队首</strong>移除(出队, dequeue)。最早进入的元素最先被处理,就像排队买票。典型操作如下:</p>
-<p>| 操作 | 作用 | 时间复杂度 | |---|---|---| | <code>enqueue(x)</code> | 将 $x$ 加到队尾 | $O(1)$ | | <code>dequeue()</code> | 移除并返回队首元素 | $O(1)$ | | <code>front()</code> | 查看队首元素 | $O(1)$ | | <code>is_empty()</code> | 判断队列是否为空 | $O(1)$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">操作</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">作用</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">时间复杂度</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>enqueue(x)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">将 $x$ 加到队尾</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>dequeue()</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">移除并返回队首元素</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>front()</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">查看队首元素</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>is_empty()</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">判断队列是否为空</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+  </tbody>
+</table>
 <p>在 Python 中应使用 <code>collections.deque</code> 实现队列;若用 <code>list.pop(0)</code>,每次出队需移动全部元素,代价为 $O(n)$。</p>
 <p><strong>在图遍历中的角色。</strong> 广度优先搜索(BFS)用队列来安排"待访问顶点"的顺序:先发现的顶点先被展开,因此搜索会一层一层地向外扩展。</p>
 <p><strong>例题。</strong> 无向图的邻接表为: $A:\{B,C\}$,$B:\{A,D\}$,$C:\{A,D\}$,$D:\{B,C,E\}$,$E:\{D\}$。从 $A$ 出发做 BFS,写出访问顺序。</p>
@@ -63,7 +93,54 @@ def bfs(graph, start):
                 queue.append(w)
     return order</code></pre>
 <p>队列的变化过程(队首在左):</p>
-<p>| 步骤 | 出队 | 入队 | 队列 | |---|---|---|---| | 初始 | — | $A$ | $[A]$ | | 1 | $A$ | $B,C$ | $[B,C]$ | | 2 | $B$ | $D$ | $[C,D]$ | | 3 | $C$ | (D 已标记) | $[D]$ | | 4 | $D$ | $E$ | $[E]$ | | 5 | $E$ | — | $[\,]$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">步骤</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">出队</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">入队</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">队列</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">初始</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[A]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B,C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[B,C]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C,D]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">(D 已标记)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[D]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[E]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[\,]$</td>
+    </tr>
+  </tbody>
+</table>
 <p>访问顺序为 $A,B,C,D,E$。</p>
 <p><strong>问题求解应用:最短路径(边数)。</strong> 在无权图中,求从起点 $s$ 到各顶点的最少边数。只需在入队时记录距离:若 $w$ 由 $v$ 发现,则 $d(w)=d(v)+1$。</p>
 <p>因为队列是先进先出的,所有距离为 $k$ 的顶点一定在所有距离为 $k+1$ 的顶点之前出队。因此每个顶点<strong>第一次</strong>被发现时所得的距离就是最短距离。上例中 $d(A)=0$,$d(B)=d(C)=1$,$d(D)=2$,$d(E)=3$。</p>

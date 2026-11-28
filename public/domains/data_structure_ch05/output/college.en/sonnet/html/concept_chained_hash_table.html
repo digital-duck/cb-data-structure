@@ -50,7 +50,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <li><strong>Delete</strong> $k$: search, then remove the item from the list.</li>
 <h3 id="worked-example">Worked example</h3>
 <p>Let $m = 5$ and $h(k) = k \bmod 5$. Insert the keys $12, 22, 7, 15, 32$.</p>
-<p>| Key | $h(k)$ | |-----|--------| | 12 | 2 | | 22 | 2 | | 7 | 2 | | 15 | 0 | | 32 | 2 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Key</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$h(k)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">22</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">15</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">32</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+  </tbody>
+</table>
 <p>The final table is:</p>
 <li>index 0: <code>[15]</code></li>
 <li>index 1: <code>[]</code></li>

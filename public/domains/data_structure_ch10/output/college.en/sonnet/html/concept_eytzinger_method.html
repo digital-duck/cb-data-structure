@@ -48,7 +48,30 @@ $$\text{left}(i) = 2i+1,\qquad \text{right}(i) = 2i+2,\qquad \text{parent}(i) = 
 <p>No pointers are stored; the tree's shape is encoded entirely in the index arithmetic. Because the tree is <em>complete</em> (every level full except possibly the last, which fills from the left), the array has no gaps. Level $d$ (root is $d=0$) occupies indices $2^d-1$ through $2^{d+1}-2$, so a tree with $n$ nodes has height $\lfloor \log_2 n \rfloor$.</p>
 <p><strong>Why the formulas hold.</strong> Level $d$ begins at index $2^d-1$. The node at offset $k$ in that level has index $i = 2^d - 1 + k$. Its left child is at offset $2k$ in level $d+1$, so its index is $2^{d+1}-1+2k = 2(2^d-1+k)+1 = 2i+1$. The right child is one position later, $2i+2$. Inverting gives the parent formula: if $i = 2p+1$ or $i=2p+2$, then $p=\lfloor (i-1)/2\rfloor$.</p>
 <p><strong>Worked example.</strong> Store the tree with root 40, children 25 and 60, and grandchildren 10, 30, 50 (left to right):</p>
-<p>| index | 0 | 1 | 2 | 3 | 4 | 5 | |---|---|---|---|---|---|---| | value | 40 | 25 | 60 | 10 | 30 | 50 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">index</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">0</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">1</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">3</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">4</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">value</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">25</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">60</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+    </tr>
+  </tbody>
+</table>
 <p>The node 25 is at $i=1$. Its children are at $2(1)+1=3$ and $2(1)+2=4$, which hold 10 and 30. The node 50 is at $i=5$, so its parent is at $\lfloor (5-1)/2\rfloor = 2$, which holds 60. Both agree with the picture. Index 6 would be 60's right child, but $6 \ge n$, so the child is absent.</p>
 <pre class="mermaid">graph TD
 A["40 (i=0)"] --> B["25 (i=1)"]

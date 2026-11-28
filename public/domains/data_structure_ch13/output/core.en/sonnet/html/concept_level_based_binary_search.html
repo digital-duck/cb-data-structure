@@ -40,7 +40,32 @@ $$\ell(i) = \nu_2(i + 1), \quad i = 0, 1, \ldots, n-1,$$
 <p>where $\nu_2(m)$ denotes the 2-adic valuation of $m$ (the exponent of the highest power of $2$ dividing $m$). The search proceeds top-down through decreasing levels, comparing the target $x$ against the element at the current index and halving the remaining search interval, exactly as classical binary search does but with the midpoint selection made explicit by the level structure.</p>
 <p>More precisely, the root of the implicit search tree sits at index $m = \lfloor n/2 \rfloor$ (level $k-1$). At each step the algorithm compares $x$ with $a_m$ and descends left (subtract a level-$({\ell(m)-1})$ offset) or right (add the same offset), repeating until a match is found or the interval is empty.</p>
 <p><strong>Worked example.</strong> Let $n = 7$, so $A = (2, 5, 8, 12, 16, 23, 38)$. The level assignments are:</p>
-<p>| $i$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | |-----|---|---|---|---|---|---|---| | $\ell(i)$ | 0 | 1 | 0 | 2 | 0 | 1 | 0 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">0</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">1</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">3</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">4</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">5</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">6</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\ell(i)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+  </tbody>
+</table>
 <p>Search for $x = 23$. Start at $m = 3$ (level 2): $a_3 = 12 < 23$, go right. Move to $m = 5$ (level 1): $a_5 = 23 = x$. Found in <strong>2 comparisons</strong>.</p>
 <p><strong>Key theorem.</strong> <em>For a sorted array of $n = 2^k - 1$ elements, level-based binary search terminates in at most $k = \lceil \log_2(n+1) \rceil$ comparisons.</em></p>
 <p><em>Proof sketch.</em> Each comparison eliminates exactly one level, reducing the active sub-interval by half. Since the implicit tree has height $k$, no root-to-leaf path exceeds $k$ edges, bounding the comparison count by $k$. $\blacksquare$</p>

@@ -50,7 +50,47 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>在合适的实现(如数组末尾或链表头)下,三个操作的时间复杂度均为 $O(1)$。递归之所以能工作,正是因为系统维护了一个"调用栈";而显式使用栈,就是把这个隐含的结构交到自己手中,从而<strong>自主控制遍历顺序</strong>,并避免递归过深导致的栈溢出。</p>
 <p><strong>例题:用栈做二叉树的前序遍历。</strong> 考虑二叉树:根为 $A$,左孩子为 $B$,右孩子为 $C$;$B$ 的左孩子为 $D$,右孩子为 $E$。</p>
 <p>算法:先把根压栈;每次弹出一个节点并访问,然后<strong>先压右孩子,再压左孩子</strong>(这样左孩子后进先出,会先被处理)。</p>
-<p>| 步骤 | 弹出并访问 | 压入后的栈(右端为栈顶) | |---|---|---| | 初始 | — | $[A]$ | | 1 | $A$ | $[C, B]$ | | 2 | $B$ | $[C, E, D]$ | | 3 | $D$ | $[C, E]$ | | 4 | $E$ | $[C]$ | | 5 | $C$ | $[\ ]$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">步骤</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">弹出并访问</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">压入后的栈(右端为栈顶)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">初始</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[A]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, B]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, E, D]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, E]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[\ ]$</td>
+    </tr>
+  </tbody>
+</table>
 <p>访问顺序为 $A, B, D, E, C$,正是前序遍历。</p>
 <pre><code>def preorder(root):
     result, stack = [], [root]

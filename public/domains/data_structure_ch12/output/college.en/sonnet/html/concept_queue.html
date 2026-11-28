@@ -50,7 +50,54 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>In graph traversal, the queue holds vertices that have been discovered but not yet processed. Because vertices leave in the order they entered, the traversal finishes every vertex at distance $d$ from the start before it touches any vertex at distance $d+1$. This is <strong>breadth-first search (BFS)</strong>.</p>
 <h3 id="worked-example">Worked example</h3>
 <p>Consider the undirected graph with edges $A\!-\!B$, $A\!-\!C$, $B\!-\!D$, $C\!-\!D$, $D\!-\!E$. Run BFS from $A$. Mark a vertex as visited when you enqueue it.</p>
-<p>| Step | Dequeue | Enqueue (new neighbors) | Queue after step (front → back) | |---|---|---|---| | 0 | — | $A$ | $[A]$ | | 1 | $A$ | $B, C$ | $[B, C]$ | | 2 | $B$ | $D$ | $[C, D]$ | | 3 | $C$ | none ($D$ already marked) | $[D]$ | | 4 | $D$ | $E$ | $[E]$ | | 5 | $E$ | none | $[\,]$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Dequeue</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Enqueue (new neighbors)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Queue after step (front → back)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[A]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B, C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[B, C]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, D]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">none ($D$ already marked)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[D]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[E]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">none</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[\,]$</td>
+    </tr>
+  </tbody>
+</table>
 <p>The visit order is $A, B, C, D, E$. Marking at enqueue time is what stops $D$ from being added twice at step 3.</p>
 <pre><code>from collections import deque
 

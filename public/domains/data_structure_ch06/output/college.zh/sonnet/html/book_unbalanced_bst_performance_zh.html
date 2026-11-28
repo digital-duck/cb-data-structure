@@ -90,7 +90,21 @@ $$\sum_{k=1}^{n}(k-1)=\frac{n(n-1)}{2}=\Theta(n^2).$$
 <p>当 $n=5$ 时是 10 次。如果换成插入顺序 $3,2,4,1,5$,树高为 3,总比较次数只有 $0+1+1+2+2=6$。同样的 5 个键,仅因顺序不同,成本就相差明显;当 $n=10^6$ 时,差距是 $\sim 5\times10^{11}$ 次对 $\sim 2\times 10^7$ 次。</p>
 <h3 id="与应用领域的联系-树的平衡策略">与应用领域的联系:树的平衡策略</h3>
 <p><strong>树的平衡策略</strong>(tree_balancing_strategies)是这个结论直接引出的后续内容。既然成本取决于 $h$,目标就是把 $h$ 强制保持在 $O(\log n)$。每种策略都对应本书分析中的一个具体缺陷:</p>
-<p>| 本书的发现 | 对应的平衡策略 | |---|---| | 高度可退化到 $n-1$ | <strong>AVL 树</strong>:要求每个节点左右子树高度差 $|h_L-h_R|\le 1$,保证 $h\le 1.44\log_2 n$ | | 修复需要局部、低成本的操作 | <strong>旋转</strong>:在 $O(1)$ 时间内改变形状而保持 BST 性质 | | 有序输入导致最坏情形 | <strong>红黑树</strong>:用颜色规则保证 $h\le 2\log_2(n+1)$,插入至多 2 次旋转 | | 随机顺序下平均表现良好 | <strong>随机化 BST / Treap</strong>:用随机优先级模拟随机插入顺序 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">本书的发现</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">对应的平衡策略</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">高度可退化到 $n-1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>AVL 树</strong>:要求每个节点左右子树高度差 $</td>
+    </tr>
+  </tbody>
+</table>
+<p>h_L-h_R</p>
 <p>这些策略共同的思路是:在每次插入或删除之后,付出少量额外工作来维护一个高度不变量,从而使每次操作的最坏情形成本成为 $O(\log n)$。</p>
 <h3 id="邀请">邀请</h3>
 <p>建议你从一个动手实验开始:实现 AVL 树的<strong>单旋转</strong>与<strong>双旋转</strong>,然后重复上面的 $1,2,\dots,n$ 有序插入实验,测量树高与比较次数。你会看到树高从 $n-1$ 降到约 $\log_2 n$。接下来,请思考:为什么插入后只需要沿着从新节点到根的路径检查平衡,并且至多需要一次(单或双)旋转来恢复?回答这个问题,就是进入平衡树世界的第一步。</p>

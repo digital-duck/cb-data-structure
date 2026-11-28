@@ -41,7 +41,68 @@ section:first-of-type{border-top:none;padding-top:0}
 <li><strong>Stability:</strong> among elements with equal key values, elements from $A$ precede elements from $B$ in $C$.</li>
 <p>The operation is realized by the following procedure: maintain two index pointers $i = 1$, $j = 1$; repeatedly append $\min(a_i, b_j)$ to $C$ and advance the corresponding pointer; exhaust the remaining elements of whichever sequence still has entries.</p>
 <p><strong>Worked Example.</strong> Let $A = (2, 5, 8)$ and $B = (1, 4, 6, 9)$. Tracing the pointer procedure:</p>
-<p>| Step | $i$ | $j$ | Compare | Append | |------|-----|-----|---------|--------| | 1 | 1 | 1 | $a_1=2,\;b_1=1$ | $1$ | | 2 | 1 | 2 | $a_1=2,\;b_2=4$ | $2$ | | 3 | 2 | 2 | $a_2=5,\;b_2=4$ | $4$ | | 4 | 2 | 3 | $a_2=5,\;b_3=6$ | $5$ | | 5 | 3 | 3 | $a_3=8,\;b_3=6$ | $6$ | | 6 | 3 | 4 | $a_3=8,\;b_4=9$ | $8$ | | 7 | — | 4 | exhaust $A$ | $9$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$j$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Compare</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Append</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_1=2,\;b_1=1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_1=2,\;b_2=4$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$2$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_2=5,\;b_2=4$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$4$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_2=5,\;b_3=6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$5$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_3=8,\;b_3=6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$6$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$a_3=8,\;b_4=9$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$8$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">exhaust $A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$9$</td>
+    </tr>
+  </tbody>
+</table>
 <p>Result: $C = (1, 2, 4, 5, 6, 8, 9)$.</p>
 <p><strong>Theorem (Linear Time Complexity).</strong> If $|A| = m$ and $|B| = n$, then $\mathrm{merge}(A, B)$ performs at most $m + n - 1$ comparisons and runs in $\Theta(m + n)$ time and space.</p>
 <p><em>Proof sketch.</em> Each comparison advances at least one pointer, and the total number of pointer advances is exactly $m + n$. Hence comparisons are bounded by $m + n - 1$ (the last element requires no comparison). Space is $\Theta(m + n)$ for the output buffer. $\square$</p>

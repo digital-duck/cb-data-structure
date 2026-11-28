@@ -42,7 +42,54 @@ section:first-of-type{border-top:none;padding-top:0}
 <li>$\texttt{isEmpty}(S)$: return $\mathbf{true}$ iff $t = 0$.</li>
 <p>An <em>array stack</em> implements these operations by backing $S$ with a contiguous block of memory of fixed capacity $n$. When $t = n$ a <em>stack overflow</em> occurs; when $t = 0$ and $\texttt{pop}$ is called a <em>stack underflow</em> occurs.</p>
 <p><strong>Worked Example.</strong> Let $n = 4$ and begin with $t = 0$. Execute the sequence $\texttt{push}(3),\, \texttt{push}(7),\, \texttt{push}(1),\, \texttt{pop}(),\, \texttt{peek}()$.</p>
-<p>| Operation | $A$ (indices 1–4) | $t$ | Returned | |---|---|---|---| | initial | $[\cdot,\cdot,\cdot,\cdot]$ | 0 | — | | $\texttt{push}(3)$ | $[3,\cdot,\cdot,\cdot]$ | 1 | — | | $\texttt{push}(7)$ | $[3,7,\cdot,\cdot]$ | 2 | — | | $\texttt{push}(1)$ | $[3,7,1,\cdot]$ | 3 | — | | $\texttt{pop}()$ | $[3,7,\cdot,\cdot]$ | 2 | 1 | | $\texttt{peek}()$ | $[3,7,\cdot,\cdot]$ | 2 | 7 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Operation</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$A$ (indices 1–4)</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$t$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Returned</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">initial</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[\cdot,\cdot,\cdot,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{push}(3)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[3,\cdot,\cdot,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{push}(7)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[3,7,\cdot,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{push}(1)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[3,7,1,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{pop}()$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[3,7,\cdot,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{peek}()$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[3,7,\cdot,\cdot]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7</td>
+    </tr>
+  </tbody>
+</table>
 <p>Note that $\texttt{pop}$ does not erase $A[3]$; the element $1$ is simply made inaccessible by decrementing $t$.</p>
 <p><strong>Theorem (Constant-Time Operations).</strong> Each of $\texttt{push}$, $\texttt{pop}$, $\texttt{peek}$, and $\texttt{isEmpty}$ runs in $O(1)$ time and $O(1)$ auxiliary space.</p>
 <p><em>Proof sketch.</em> Each operation performs exactly one array read or write at index $t$ and at most one arithmetic update to $t$. Because array access by index is $O(1)$ in the RAM model, the total work is bounded by a constant independent of $t$ or $n$. $\square$</p>

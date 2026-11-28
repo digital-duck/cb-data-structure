@@ -47,7 +47,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>> If a node's left child is black, then its right child must also be black. Equivalently, a red right child is allowed only when the left child is also red.</p>
 <p>In an LLRB, a red link is therefore always a <em>left</em> link, and a red right child can never appear alone. This restriction matters because a standard red-black tree can represent the same 2-4 tree in several ways. For example, a 3-node $\{a, b\}$ with $a<b$ could be drawn with $b$ as the black parent and $a$ as its red left child, or with $a$ as the black parent and $b$ as its red right child. The left-leaning property rules out the second drawing. Each 2-4 tree then corresponds to <strong>exactly one</strong> LLRB.</p>
 <p><strong>Translation table (2-4 node → LLRB):</strong></p>
-<p>| 2-4 node | LLRB shape | |---|---| | 2-node $\{b\}$ | a single black node $b$ | | 3-node $\{a,b\}$ | black $b$ with a red left child $a$ | | 4-node $\{a,b,c\}$ | black $b$ with red children $a$ (left) and $c$ (right) |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2-4 node</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">LLRB shape</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2-node $\{b\}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">a single black node $b$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3-node $\{a,b\}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">black $b$ with a red left child $a$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4-node $\{a,b,c\}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">black $b$ with red children $a$ (left) and $c$ (right)</td>
+    </tr>
+  </tbody>
+</table>
 <p>The 4-node is the one case where a red right child appears. The left red child is present, so the property holds.</p>
 <h3 id="worked-example">Worked example</h3>
 <p>Convert this 2-4 tree to an LLRB. The root is the 2-node $\{20\}$. Its left child is the 3-node $\{5, 10\}$. Its right child is the 4-node $\{30, 35, 40\}$.</p>

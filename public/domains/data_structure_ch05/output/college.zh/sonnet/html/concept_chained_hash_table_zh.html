@@ -52,7 +52,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>衡量表的拥挤程度用<strong>装载因子</strong> $\alpha = n/m$,其中 $n$ 是已存元素个数。</p>
 <h3 id="例题">例题</h3>
 <p>取 $m=5$,$h(k)=k \bmod 5$,依次插入键 $12,\,22,\,7,\,15,\,17$。</p>
-<p>| 下标 | 链表 | |---|---| | 0 | 15 | | 1 | (空) | | 2 | 12 → 22 → 7 → 17 | | 3 | (空) | | 4 | (空) |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">下标</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">链表</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">15</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">(空)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">12 → 22 → 7 → 17</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">(空)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">(空)</td>
+    </tr>
+  </tbody>
+</table>
 <p>因为 $12,22,7,17$ 除以 5 的余数都是 2,它们全部落入下标 2 的链表。查找 $17$ 时,先算出 $h(17)=2$,再沿链表比较 4 个节点。此时 $\alpha = 5/5 = 1$。</p>
 <pre><code>class ChainedHashTable:
     def __init__(self, m=5):

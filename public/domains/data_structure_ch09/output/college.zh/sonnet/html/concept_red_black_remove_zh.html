@@ -50,7 +50,42 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>与 2-4 树的对应关系:黑节点加上它的红孩子,构成一个 2-、3- 或 4-节点。删除黑叶子,相当于从某个 2-节点中取走唯一的键,使它变空,只能向兄弟<strong>借键</strong>(旋转)或与兄弟<strong>合并</strong>(重新着色)。</p>
 <h3 id="修复的四种情形">修复的四种情形</h3>
 <p>设 $x$ 是双重黑节点,$w$ 是它的兄弟($x$ 为左孩子时的情形):</p>
-<p>| 情形 | 条件 | 操作 | 2-4 树含义 | |---|---|---|---| | 1 | $w$ 为红 | 对父节点左旋,$w$ 与父节点换色,转入情形 2/3/4 | 换一个同层表示 | | 2 | $w$ 黑,$w$ 的两个孩子都黑 | $w$ 染红,双重黑上移到父节点 | 与兄弟<strong>合并</strong>,向父层借 | | 3 | $w$ 黑,$w$ 左红右黑 | 对 $w$ 右旋并换色,转入情形 4 | 调整兄弟内部 | | 4 | $w$ 黑,$w$ 右孩子红 | 对父节点左旋,$w$ 取父节点的颜色,父节点与 $w$ 的右孩子染黑 | 从兄弟<strong>借键</strong>,结束 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">情形</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">条件</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">操作</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2-4 树含义</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$w$ 为红</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">对父节点左旋,$w$ 与父节点换色,转入情形 2/3/4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">换一个同层表示</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$w$ 黑,$w$ 的两个孩子都黑</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$w$ 染红,双重黑上移到父节点</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">与兄弟<strong>合并</strong>,向父层借</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$w$ 黑,$w$ 左红右黑</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">对 $w$ 右旋并换色,转入情形 4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">调整兄弟内部</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$w$ 黑,$w$ 右孩子红</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">对父节点左旋,$w$ 取父节点的颜色,父节点与 $w$ 的右孩子染黑</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">从兄弟<strong>借键</strong>,结束</td>
+    </tr>
+  </tbody>
+</table>
 <p>只有情形 2 会使问题上移,其余情形至多常数次旋转后终止。</p>
 <h3 id="例题">例题</h3>
 <p>考虑一棵树:根 $B(10)$,左孩子 $B(5)$,右孩子 $B(15)$,$15$ 的右孩子为红节点 $R(20)$。删除黑叶子 $5$。</p>

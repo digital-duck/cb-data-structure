@@ -72,7 +72,32 @@ $$k_i \in \text{left-subtree}(k_j) \iff k_i < k_j \quad (\text{BST property})$$
 $$h(k_i) \geq h(k_j) \text{ whenever } k_j \text{ is the parent of } k_i \quad (\text{max-heap on priorities}).$$
 <p>Because $h$ behaves as a uniform random permutation on any finite key set (with overwhelming probability for collision-resistant $h$), the expected depth of any node is $O(\log n)$, and the expected cost of search, insertion, and deletion is $O(\log n)$ — identical to the guarantees of a classical randomized treap, but without storing or communicating priority values.</p>
 <p><strong>Worked example.</strong> Take $\mathcal{K} = \{$<code>apple</code>, <code>mango</code>, <code>plum</code>$\}$ with SHA-256 priorities (truncated to four hex digits for illustration):</p>
-<p>| Key | $h(\text{key})$ | Role in treap | |-----|----------------|---------------| | <code>plum</code> | $\texttt{0xf3a1}$ | root (highest priority) | | <code>mango</code> | $\texttt{0x9c4d}$ | right child of root | | <code>apple</code> | $\texttt{0x2b7e}$ | left child of root |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Key</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$h(\text{key})$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Role in treap</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>plum</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{0xf3a1}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">root (highest priority)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>mango</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{0x9c4d}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">right child of root</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>apple</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{0x2b7e}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">left child of root</td>
+    </tr>
+  </tbody>
+</table>
 <p>The BST ordering <code>apple</code> $<$ <code>mango</code> $<$ <code>plum</code> is preserved at every level, while the heap ordering on $h$ fixes the unique tree shape. Any peer who applies the same hash function reconstructs exactly this tree from the key set alone—no coordination required.</p>
 <p><strong>Key theorem (structural uniqueness).</strong> For any injective function $h$ and any key set $K$, the treap with priorities $\{h(k) : k \in K\}$ is the unique binary search tree on $K$ whose in-order traversal is sorted and whose root-to-leaf paths are decreasing in priority. Equivalently, it is the Cartesian tree of the sequence obtained by sorting $K$ and reading off $h$-values. This uniqueness is what distinguishes hashing priorities from random priorities: two independent processes building the same logical set converge to identical memory layouts.</p>
 <p><strong>Lab cell.</strong></p>

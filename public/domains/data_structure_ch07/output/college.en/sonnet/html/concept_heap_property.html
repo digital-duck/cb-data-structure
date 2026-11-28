@@ -51,7 +51,61 @@ $$p(v) < p(c).$$
 $$A[\lfloor i/2 \rfloor] \le A[i] \quad \text{for all } i \ge 2.$$
 <h3 id="worked-example">Worked example</h3>
 <p>Test whether $A = [2, 5, 3, 9, 6, 4, 8]$ is a min-heap.</p>
-<p>| $i$ | $A[i]$ | parent index | $A[\text{parent}]$ | OK? | |---|---|---|---|---| | 2 | 5 | 1 | 2 | yes | | 3 | 3 | 1 | 2 | yes | | 4 | 9 | 2 | 5 | yes | | 5 | 6 | 2 | 5 | yes | | 6 | 4 | 3 | 3 | yes | | 7 | 8 | 3 | 3 | yes |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$i$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$A[i]$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">parent index</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$A[\text{parent}]$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">OK?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">7</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes</td>
+    </tr>
+  </tbody>
+</table>
 <p>Every node passes, so $A$ is a heap. Notice that $9$ and $4$ sit at different levels but have no required relationship. The property constrains only parent-child pairs.</p>
 <p>Now change $A[3]$ from $3$ to $7$, giving $[2,5,7,9,6,4,8]$. The pair at $i=6$ now fails, because $A[3]=7 > A[6]=4$. This is a violation.</p>
 <h3 id="problem-solving-application">Problem-solving application</h3>

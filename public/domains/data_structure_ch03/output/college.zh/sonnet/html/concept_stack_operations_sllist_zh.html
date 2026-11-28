@@ -90,7 +90,27 @@ class SLStack:
     return st.n == 0</code></pre>
 <p>对长度为 $m$ 的字符串，每个字符至多触发一次 $O(1)$ 的栈操作，总时间为 $O(m)$。对 <code>"([)]"</code>，读到 <code>)</code> 时弹出的是 <code>[</code>，与 <code>(</code> 不配对，返回 <code>False</code>。</p>
 <h3 id="小结">小结</h3>
-<p>| 操作 | 修改位置 | 时间 | |---|---|---| | <code>push(x)</code> | 表头插入 | $O(1)$ | | <code>pop()</code> | 表头删除 | $O(1)$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">操作</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">修改位置</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">时间</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>push(x)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">表头插入</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>pop()</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">表头删除</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+  </tbody>
+</table>
 <p>要点：把栈顶对应到单链表<strong>能在常数时间内访问和修改</strong>的一端，也就是表头，这样两种操作的代价都与 $n$ 无关。</p>
   </main>
   <footer class="spl-credit"><span class="spl-credit__meta">Open Data Structures (Python) — Ch3: Linked Lists (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>

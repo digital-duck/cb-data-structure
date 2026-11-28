@@ -71,7 +71,37 @@ def remove(node):
 <li><code>p.next = q</code></li>
 <p>顺序很关键:若先执行第 4 步,<code>p.next</code> 的原值就丢失了,后继节点将无法接回。这类"断链"错误是双向链表最常见的 bug。</p>
 <p><strong>复杂度比较。</strong> 设链表长度为 $n$:</p>
-<p>| 操作 | 单向链表 | 双向链表 | |---|---|---| | 已知节点,删除该节点 | $O(n)$ | $O(1)$ | | 在已知节点后插入 | $O(1)$ | $O(1)$ | | 从尾部向前遍历 | 不能直接做到 | $O(n)$ | | 按下标访问第 $k$ 个 | $O(k)$ | $O(\min(k,\,n-k))$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">操作</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">单向链表</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">双向链表</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">已知节点,删除该节点</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">在已知节点后插入</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(1)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">从尾部向前遍历</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">不能直接做到</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">按下标访问第 $k$ 个</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(k)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\min(k,\,n-k))$</td>
+    </tr>
+  </tbody>
+</table>
 <p>最后一行说明:若同时保存头、尾指针,可从离目标更近的一端出发,最坏只需走 $n/2$ 步。</p>
 <p><strong>应用场景。</strong> 浏览器的前进/后退历史、文本编辑器的撤销/重做栈,以及 LRU 缓存(哈希表配合双向链表,在 $O(1)$ 时间内把节点移到表头并淘汰表尾)都依赖这一结构。代价是每个节点多占一个指针的空间,且每次修改都要维护两个方向的一致性。</p>
 <p><strong>练习。</strong> 写出在节点 $p$ <strong>之前</strong>插入节点 $q$ 的四步操作,并说明当 $p$ 是头节点时需要额外更新什么。(提示:需要更新链表的 <code>head</code> 引用。)</p>

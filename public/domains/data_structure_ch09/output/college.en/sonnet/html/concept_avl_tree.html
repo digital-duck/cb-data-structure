@@ -59,7 +59,37 @@ $$h < \frac{1}{\log_2 \varphi}\log_2 n \approx 1.44\,\log_2 n.$$
 <li>10 becomes 20's left child.</li>
 <li>30 stays as 20's right child.</li>
 <p>The result is a perfectly balanced tree of height 1. The four cases are:</p>
-<p>| Case | Imbalance | Fix | |---|---|---| | Left-Left | $b=-2$, left child $b\le 0$ | Right rotation | | Right-Right | $b=+2$, right child $b\ge 0$ | Left rotation | | Left-Right | $b=-2$, left child $b=+1$ | Left rotation on child, then right rotation | | Right-Left | $b=+2$, right child $b=-1$ | Right rotation on child, then left rotation |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Case</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Imbalance</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Fix</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Left-Left</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$b=-2$, left child $b\le 0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Right rotation</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Right-Right</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$b=+2$, right child $b\ge 0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Left rotation</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Left-Right</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$b=-2$, left child $b=+1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Left rotation on child, then right rotation</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Right-Left</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$b=+2$, right child $b=-1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Right rotation on child, then left rotation</td>
+    </tr>
+  </tbody>
+</table>
 <pre class="mermaid">graph TD
     A["10 (b=+2)"] --> A1["empty"]
     A --> B["20 (b=+1)"]

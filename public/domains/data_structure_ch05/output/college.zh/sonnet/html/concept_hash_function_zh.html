@@ -54,7 +54,42 @@ $$h: U \to \{0,1,\dots,m-1\},$$
 $$h(k)=k \bmod m.$$
 <p>$m$ 最好选素数,并避开接近 $2^p$ 的值。若 $m=2^p$,则 $h(k)$ 只取决于 $k$ 的低 $p$ 位,高位信息被浪费。</p>
 <p><strong>例题。</strong> 设 $m=7$,依次插入键 $50,\ 700,\ 76,\ 85,\ 92$。</p>
-<p>| 键 $k$ | 计算 | $h(k)$ | |---|---|---| | 50 | $50 = 7\cdot7+1$ | 1 | | 700 | $700=7\cdot100+0$ | 0 | | 76 | $76=7\cdot10+6$ | 6 | | 85 | $85=7\cdot12+1$ | 1 | | 92 | $92=7\cdot13+1$ | 1 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">键 $k$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">计算</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$h(k)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$50 = 7\cdot7+1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">700</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$700=7\cdot100+0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">76</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$76=7\cdot10+6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">85</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$85=7\cdot12+1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">92</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$92=7\cdot13+1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+  </tbody>
+</table>
 <p>键 $50, 85, 92$ 都落在下标 1,发生冲突,需要用链地址法或开放寻址法处理。</p>
 <p><strong>字符串键。</strong> 先把字符串转成整数,再取模。常用多项式哈希:</p>
 $$h(s)=\Big(\sum_{i=0}^{n-1} s_i\, b^{\,n-1-i}\Big)\bmod m,$$

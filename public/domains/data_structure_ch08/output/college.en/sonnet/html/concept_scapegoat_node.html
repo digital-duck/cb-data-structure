@@ -52,7 +52,30 @@ $$\frac{\text{size}(c)}{\text{size}(w)} > \frac{2}{3}.$$
 <p>The tree rebuilds the subtree rooted at $w$ into a perfectly balanced tree in $O(\text{size}(w))$ time. Such a $w$ always exists. If every ancestor were balanced, then $\text{size}(\text{node at depth } i) \le (2/3)^i\, n$. At depth $d$ this gives $1 \le (2/3)^d n$, so $d \le \log_{3/2} n$, a contradiction.</p>
 <h3 id="worked-example">Worked example</h3>
 <p>Suppose $u$ is inserted at depth 5 in a tree of $n = 8$ nodes, and $\log_{3/2} 8 \approx 5.13$. Take the inequality as the trigger, with $n$ counting $u$. Assume a path to $u$ with ancestors $a_0$ (the root), $a_1, \dots, a_4$ and subtree sizes (including $u$):</p>
-<p>| Node | $a_0$ | $a_1$ | $a_2$ | $a_3$ | $a_4$ | $u$ | |---|---|---|---|---|---|---| | size | 8 | 6 | 5 | 3 | 2 | 1 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Node</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$a_0$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$a_1$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$a_2$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$a_3$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$a_4$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$u$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">size</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+  </tbody>
+</table>
 <p>The search for a scapegoat goes <strong>upward</strong> from $u$, testing each parent–child pair:</p>
 <li>$a_4$: $\text{size}(u)/\text{size}(a_4) = 1/2$, which is not above $2/3$.</li>
 <li>$a_3$: $2/3$, which is not strictly above $2/3$.</li>

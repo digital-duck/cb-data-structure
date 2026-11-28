@@ -58,7 +58,32 @@ $$\mathbb{E}[\text{gap}] = \frac{1-p}{p} = w - 1 = 31.$$
 $$\mathbb{E}[\log m] \le \log(2w) = O(\log w).$$
 <p>The total expected query time is $O(\log w)$. Insertions and deletions have the same bound, plus an $O(1)$ expected cost for deciding whether to sample.</p>
 <p><strong>Why $1/w$?</strong> The sampling probability $p$ trades one cost against the other.</p>
-<p>| Choice of $p$ | Trie space | Treap size | |---|---|---| | $p = 1$ | $O(nw)$ words | 1 | | $p = 1/w$ | $O(n)$ words | $\approx w$ | | $p = 1/w^2$ | $O(n/w)$ words | $\approx w^2$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Choice of $p$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Trie space</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Treap size</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p = 1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(nw)$ words</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p = 1/w$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n)$ words</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\approx w$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p = 1/w^2$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n/w)$ words</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\approx w^2$</td>
+    </tr>
+  </tbody>
+</table>
 <p>The choice $p = 1/w$ keeps the trie linear in $n$ and keeps treap depth at $O(\log w)$. A smaller $p$ would save space the structure no longer needs, and it would make the secondary searches slower.</p>
 <p><strong>Check yourself.</strong> For $w = 64$ and $n = 10^6$, the expected number of sampled keys is $10^6/64 = 15{,}625$. The expected trie size is about $15{,}625 \times 64 = 10^6$ words, which is linear in $n$.</p>
   </main>

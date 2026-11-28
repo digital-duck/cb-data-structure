@@ -49,7 +49,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <li><strong>No-red-edge property:</strong> a red node never has a red child (no two reds in a row on any root-to-leaf path).</li>
 <li><strong>Black-height property:</strong> every path from a node down to a missing child (a <code>null</code> leaf) passes through the same number of black nodes. This count is the node's black-height, $bh(x)$.</li>
 <p>These rules are exactly what is needed to simulate a <strong>2-4 tree</strong>. Each black node, together with any red children it has, forms one 2-4 node:</p>
-<p>| 2-4 node | Red-black form | |---|---| | 2-node (1 key) | a single black node | | 3-node (2 keys) | a black node with one red child | | 4-node (3 keys) | a black node with two red children |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">2-4 node</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Red-black form</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2-node (1 key)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">a single black node</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3-node (2 keys)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">a black node with one red child</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4-node (3 keys)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">a black node with two red children</td>
+    </tr>
+  </tbody>
+</table>
 <p>Red edges therefore mean "these keys live in the same 2-4 node." Since a 2-4 tree has all leaves at the same depth, the black-height property follows.</p>
 <h3 id="height-bound">Height bound</h3>
 <p>Let $h$ be the height of the tree and $n$ the number of keys. Because no red node has a red child, at least half the nodes on any root-to-leaf path are black, so $bh(\text{root}) \ge h/2$. A subtree rooted at $x$ contains at least $2^{bh(x)}-1$ internal nodes, which can be shown by induction on height. Hence</p>

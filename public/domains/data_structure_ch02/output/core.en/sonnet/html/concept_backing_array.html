@@ -38,7 +38,54 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Definition.</strong> A <em>backing array</em> is the contiguous block of memory that underlies a dynamic data structure—most commonly a dynamic array or array-based stack—storing the actual elements. The backing array has a fixed <em>capacity</em> $C$ at any moment, while the structure tracks a separate <em>size</em> $n \leq C$ denoting how many positions are currently occupied. When $n$ reaches $C$, the structure allocates a new, larger backing array, copies all elements, and releases the old one. This operation is called a <em>resize</em> or <em>reallocation</em>.</p>
 <p>Formally, let $B_k$ denote the backing array after the $k$-th resize, with capacity $C_k$. Under the standard <em>doubling strategy</em>, $C_0 = 1$ and $C_k = 2^k$. Elements at logical indices $0, 1, \ldots, n-1$ reside at physical addresses $\text{base}(B_k) + i \cdot w$, where $w$ is the element width in bytes, giving $O(1)$ random access.</p>
 <p><strong>Worked Example.</strong> Suppose we append the sequence $[10, 20, 30, 40, 50]$ to an initially empty dynamic array with $C_0 = 2$.</p>
-<p>| Step | Action | $n$ | $C$ | Resize? | |------|--------|-----|-----|---------| | 1 | append 10 | 1 | 2 | No | | 2 | append 20 | 2 | 2 | No | | 3 | append 30 | 3 | 4 | Yes ($C: 2 \to 4$) | | 4 | append 40 | 4 | 4 | No | | 5 | append 50 | 5 | 8 | Yes ($C: 4 \to 8$) |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Action</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$n$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$C$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Resize?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">append 10</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">append 20</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">append 30</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes ($C: 2 \to 4$)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">append 40</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">No</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">append 50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Yes ($C: 4 \to 8$)</td>
+    </tr>
+  </tbody>
+</table>
 <p>After all five appends, the backing array holds eight slots, five occupied.</p>
 <p><strong>Key Theorem (Amortized $O(1)$ Append).</strong> With the doubling strategy, any sequence of $n$ appends starting from an empty structure costs $O(n)$ total time, so the <em>amortized</em> cost per append is $O(1)$.</p>
 <p><em>Proof sketch.</em> The total copy work across all resizes is $\sum_{k=0}^{\lfloor \log_2 n \rfloor} 2^k = 2^{\lfloor \log_2 n \rfloor + 1} - 1 < 2n$. Adding the $n$ individual append costs gives $O(n)$ overall. $\square$</p>

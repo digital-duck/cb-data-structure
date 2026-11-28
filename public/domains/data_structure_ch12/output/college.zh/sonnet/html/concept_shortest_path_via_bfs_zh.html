@@ -75,7 +75,37 @@ def path(p, j):
 <p>BFS 的时间复杂度为 $O(|V|+|E|)$,每个顶点至多入队一次,每条边至多被检查常数次。</p>
 <h3 id="worked-example">worked example</h3>
 <p>图的邻接表为:$A:\{B,C\}$,$B:\{A,D\}$,$C:\{A,D,E\}$,$D:\{B,C,F\}$,$E:\{C,F\}$,$F:\{D,E\}$。取 $r=A$。</p>
-<p>| 出队顶点 | 新发现的顶点 | 记录 | |---|---|---| | $A$ | $B,C$ | $p[B]=p[C]=A$ | | $B$ | $D$ | $p[D]=B$ | | $C$ | $E$ | $p[E]=C$($D$ 已被发现) | | $D$ | $F$ | $p[F]=D$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">出队顶点</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">新发现的顶点</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">记录</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B,C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p[B]=p[C]=A$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p[D]=B$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$E$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p[E]=C$($D$ 已被发现)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$F$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$p[F]=D$</td>
+    </tr>
+  </tbody>
+</table>
 <p>还原 $A$ 到 $F$ 的路径:$F\to p[F]=D\to p[D]=B\to p[B]=A$,反转得 $A,B,D,F$,长度 $d(F)=3$。注意 $E$ 也能到达 $F$,但 $D$ 先出队,所以 $p[F]$ 不会被覆盖;这条路径同样长度为 3,最短路径不一定唯一。</p>
 <pre class="mermaid">graph TD
     A((A)) --> B((B))

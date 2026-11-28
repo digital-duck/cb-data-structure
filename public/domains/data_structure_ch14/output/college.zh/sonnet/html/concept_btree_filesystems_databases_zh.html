@@ -53,7 +53,36 @@ $$h \le \log_{\lceil m/2\rceil}\frac{n+1}{2}+1 .$$
 <p><strong>为什么工业界偏爱它?</strong> 磁盘或 SSD 以"页"(通常 4 KB 到 16 KB)为单位读写,一次 I/O 的代价远高于内存中的比较。B 树把结点大小设计成恰好一页,于是一次查找的 I/O 次数就是树高 $O(\log_m n)$,而不是二叉树的 $O(\log_2 n)$。</p>
 <p>实际系统大多使用 <strong>B+ 树</strong>:数据只存放在叶子,内部结点只存路标键,因此扇出更大;叶子之间用链表相连,范围查询只需顺着链表扫描。</p>
 <h3 id="典型应用">典型应用</h3>
-<p>| 系统 | B 树的用途 | |---|---| | NTFS | 目录索引与主文件表(MFT)的 B+ 树索引 | | HFS+ / APFS | 目录树与扩展区溢出文件(catalog、extents)的 B 树 | | Ext4 | 大目录的 HTree(哈希加持的 B 树变体)、extent 树 | | MySQL InnoDB、PostgreSQL | 聚簇索引与二级索引 | | 云端键值存储 | 部分系统(如 LMDB、BoltDB、部分元数据服务)直接采用 B 树;LSM 树是另一条路线 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">系统</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">B 树的用途</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">NTFS</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">目录索引与主文件表(MFT)的 B+ 树索引</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">HFS+ / APFS</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">目录树与扩展区溢出文件(catalog、extents)的 B 树</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Ext4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">大目录的 HTree(哈希加持的 B 树变体)、extent 树</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">MySQL InnoDB、PostgreSQL</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">聚簇索引与二级索引</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">云端键值存储</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">部分系统(如 LMDB、BoltDB、部分元数据服务)直接采用 B 树;LSM 树是另一条路线</td>
+    </tr>
+  </tbody>
+</table>
 <h3 id="例题-估算树高">例题:估算树高</h3>
 <p>设一页为 $16\,\text{KB}$,索引键加指针共 $16\,\text{B}$,则扇出约</p>
 $$m \approx \frac{16384}{16} = 1024 .$$

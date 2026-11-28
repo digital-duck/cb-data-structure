@@ -37,7 +37,48 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="shortest-path-via-bfs">Shortest Path Via Bfs</h2>
 <p><strong>Definition.</strong> Let $G = (V, E)$ be an <em>unweighted</em>, <em>undirected</em> graph where every edge carries unit cost. The <strong>shortest path</strong> between two vertices $s, t \in V$ is a walk $s = v_0, v_1, \ldots, v_k = t$ with $\{v_{i-1}, v_i\} \in E$ for all $i$, minimising the hop count $k$. Breadth-First Search (BFS) discovers vertices in non-decreasing order of their distance from the source $s$. Formally, BFS maintains a FIFO queue $Q$ and a distance array $d: V \to \mathbb{N}_0 \cup \{\infty\}$, initialised as $d(s) = 0$ and $d(v) = \infty$ for $v \neq s$. At each step the front vertex $u$ is dequeued; for every neighbour $w$ with $d(w) = \infty$ the algorithm sets $d(w) = d(u) + 1$, records $\pi(w) = u$ (the predecessor), and enqueues $w$. The shortest path to any vertex $t$ is then reconstructed by following the predecessor chain $t \to \pi(t) \to \cdots \to s$.</p>
 <p><strong>Worked Example.</strong> Consider the graph $G$ with $V = \{A, B, C, D, E\}$ and edges $\{A\text{-}B,\; A\text{-}C,\; B\text{-}D,\; C\text{-}D,\; D\text{-}E\}$. Running BFS from $s = A$:</p>
-<p>| Step | Queue | Vertex processed | $d$ updated | |------|-------|-----------------|-------------| | 0 | $[A]$ | — | $d(A)=0$ | | 1 | $[B, C]$ | $A$ | $d(B)=d(C)=1$ | | 2 | $[C, D]$ | $B$ | $d(D)=2$ | | 3 | $[D]$ | $C$ | $D$ already visited | | 4 | $[E]$ | $D$ | $d(E)=3$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Queue</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Vertex processed</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$d$ updated</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[A]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">—</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$d(A)=0$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[B, C]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$d(B)=d(C)=1$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, D]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$d(D)=2$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[D]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$ already visited</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[E]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$d(E)=3$</td>
+    </tr>
+  </tbody>
+</table>
 <p>The shortest path from $A$ to $E$ has length $d(E) = 3$, realised by $A \to B \to D \to E$ (or $A \to C \to D \to E$).</p>
 <p><strong>Key Theorem (Correctness of BFS).</strong> <em>For any unweighted graph $G$ and source $s$, upon termination of BFS, $d(v)$ equals the true shortest-path distance $\delta(s, v)$ for every $v \in V$.</em></p>
 <p><em>Proof sketch.</em> By induction on $k$: BFS enqueues all vertices at distance $k$ before any at distance $k+1$ (the FIFO property preserves layer order). Hence the first time a vertex $v$ is dequeued it carries the minimum hop count, and no shorter route can exist. $\square$</p>

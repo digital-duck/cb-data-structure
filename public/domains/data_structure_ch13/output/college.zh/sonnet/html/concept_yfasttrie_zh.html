@@ -69,7 +69,32 @@ $$
 $$
 <p>整体期望时间仍为 $O(\log w)$。其中"期望"来自 treap 的随机优先级和 XFastTrie 的哈希表。</p>
 <h3 id="小结">小结</h3>
-<p>| 结构 | 查询时间 | 空间 | |---|---|---| | 平衡二叉搜索树 | $O(\log n)$ | $O(n)$ | | XFastTrie | $O(\log w)$ | $O(n\,w)$ | | <strong>Y-快速字典树</strong> | $O(\log w)$ 期望 | $O(n)$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">结构</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">查询时间</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">空间</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">平衡二叉搜索树</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">XFastTrie</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\log w)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n\,w)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>Y-快速字典树</strong></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(\log w)$ 期望</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$O(n)$</td>
+    </tr>
+  </tbody>
+</table>
 <p>当 $w\ll\log n$ 不成立(即 $w$ 较大)时,收益有限;当全域是整数且 $w=O(\log n)$ 时,$\log w=O(\log\log n)$,它比平衡树快得多。</p>
   </main>
   <footer class="spl-credit"><span class="spl-credit__meta">Open Data Structures (Python) — Ch13: Data Structures for Integers (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>

@@ -45,7 +45,48 @@ $$V = \{\texttt{alpha},\, \texttt{beta},\, \texttt{gamma},\, \texttt{alpha\_prim
 <p>and edges connecting them in a chain. Suppose each vertex $v$ carries a real weight $w(v)$, with values $\{3.1,\, 7.4,\, 2.0,\, 5.5,\, 7.4\}$ respectively. Define the compound predicate</p>
 $$q(v) \;=\; \bigl(\text{label}(v) \text{ contains } \texttt{"alpha"}\bigr) \;\vee\; \bigl(w(v) > 6.0\bigr).$$
 <p>Evaluating $q$ on each vertex:</p>
-<p>| Vertex | Label test | Weight test | $q(v)$ | |---|---|---|---| | $\texttt{alpha}$ | true | false | <strong>true</strong> | | $\texttt{beta}$ | false | true | <strong>true</strong> | | $\texttt{gamma}$ | false | false | false | | $\texttt{alpha\_prime}$ | true | false | <strong>true</strong> | | $\texttt{delta}$ | false | true | <strong>true</strong> |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Vertex</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Label test</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Weight test</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$q(v)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{alpha}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">true</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>true</strong></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{beta}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">true</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>true</strong></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{gamma}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{alpha\_prime}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">true</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>true</strong></td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\texttt{delta}$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">false</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">true</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>true</strong></td>
+    </tr>
+  </tbody>
+</table>
 <p>Thus $S = \{\texttt{alpha},\, \texttt{beta},\, \texttt{alpha\_prime},\, \texttt{delta}\}$.</p>
 <p><strong>Key Theorem (Linear Search Complexity).</strong> For a graph $G = (V, E)$ whose vertex attributes are stored in a flat index, evaluating $\text{get\_node\_search}$ requires $\Theta(|V|)$ time, since every vertex must be tested against $q$ exactly once. If vertex attributes are indexed by a balanced binary search tree or hash map on a single key, queries restricted to that key reduce to $O(\log |V|)$ or $O(1)$ expected time, respectively. No assumption on $|E|$ is required: node search is purely a vertex-level operation and is independent of edge traversal.</p>
 <p><strong>Lab Cell (SymPy / NetworkX).</strong></p>

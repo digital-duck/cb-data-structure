@@ -43,7 +43,37 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>Reading $A$ from right to left places $6$ at index $6$, then $2$ at index $2$, and so on, yielding $B = [1,1,2,3,4,5,6,9]$.</p>
 <p><strong>Theorem (Correctness and Stability).</strong> After the prefix-summation step, $C[v]$ equals the number of elements in $A$ with value $\leq v$. Therefore, the last occurrence of value $v$ in a right-to-left pass over $A$ is placed at position $C[v]-1$, and each earlier occurrence at the next lower available position. Elements with equal keys thus appear in $B$ in the same order as in $A$, establishing stability. $\square$</p>
 <p><strong>Complexity summary.</strong></p>
-<p>| Phase | Time | Space | |---|---|---| | Count | $\Theta(n)$ | $\Theta(k)$ | | Prefix sum | $\Theta(k)$ | in-place | | Scatter | $\Theta(n)$ | $\Theta(n)$ | | <strong>Total</strong> | $\Theta(n+k)$ | $\Theta(n+k)$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Phase</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Time</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Space</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Count</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(k)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Prefix sum</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(k)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">in-place</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Scatter</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(n)$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><strong>Total</strong></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(n+k)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\Theta(n+k)$</td>
+    </tr>
+  </tbody>
+</table>
 <p>Counting sort is optimal when $k = O(n)$; for large $k$ relative to $n$ it is outperformed by comparison-based alternatives.</p>
 <pre><code># Lab cell — verify counting sort with SymPy / pure Python
 import sympy

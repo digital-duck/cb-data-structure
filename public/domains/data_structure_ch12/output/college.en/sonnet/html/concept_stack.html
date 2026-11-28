@@ -65,7 +65,48 @@ section:first-of-type{border-top:none;padding-top:0}
             stack.append(nbr)
     return order</code></pre>
 <p>Trace of the stack (top at right):</p>
-<p>| Step | Pop | Stack after pushes | Order | |---|---|---|---| | 1 | $A$ | $[C, B]$ | $A$ | | 2 | $B$ | $[C, D]$ | $A, B$ | | 3 | $D$ | $[C]$ | $A, B, D$ | | 4 | $C$ | $[D]$ | $A, B, D, C$ | | 5 | $D$ | $[\,]$ (already visited, skipped) | $A, B, D, C$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Pop</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Stack after pushes</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Order</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, B]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$B$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C, D]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A, B$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[C]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A, B, D$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$C$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[D]$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A, B, D, C$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$D$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[\,]$ (already visited, skipped)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$A, B, D, C$</td>
+    </tr>
+  </tbody>
+</table>
 <p>We push neighbors in reverse so that $B$, the first neighbor, ends up on top and is explored first. This matches what the recursive version would do.</p>
 <h3 id="problem-solving-application">Problem-solving application</h3>
 <p><strong>Problem:</strong> Decide whether the bracket string <code>{[()]}</code> is balanced.</p>

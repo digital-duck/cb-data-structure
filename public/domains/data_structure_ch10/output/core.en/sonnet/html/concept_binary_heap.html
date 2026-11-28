@@ -37,7 +37,42 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="binary-heap">Binary Heap</h2>
 <p><strong>Definition.</strong> A <em>binary heap</em> is a complete binary tree stored implicitly in an array such that every node satisfies the <em>heap property</em>. In a <em>min-heap</em>, each node's key is less than or equal to the keys of its children; in a <em>max-heap</em>, each node's key is greater than or equal to its children's keys. For a zero-indexed array $A$ of length $n$, the parent of node $i$ is $\lfloor(i-1)/2\rfloor$, its left child is $2i+1$, and its right child is $2i+2$. The root $A[0]$ always holds the global minimum (or maximum).</p>
 <p><strong>Worked Example.</strong> Consider inserting the sequence $\{4, 8, 2, 5, 1\}$ into an initially empty min-heap.</p>
-<p>| Step | Inserted | Array state | |------|----------|-------------| | 1 | 4 | $[4]$ | | 2 | 8 | $[4, 8]$ | | 3 | 2 | $[4, 8, 2] \xrightarrow{\text{sift-up}} [2, 8, 4]$ | | 4 | 5 | $[2, 8, 4, 5]$ | | 5 | 1 | $[2, 8, 4, 5, 1] \xrightarrow{\text{sift-up}} [1, 2, 4, 5, 8]$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Inserted</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Array state</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[4]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[4, 8]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[4, 8, 2] \xrightarrow{\text{sift-up}} [2, 8, 4]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[2, 8, 4, 5]$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$[2, 8, 4, 5, 1] \xrightarrow{\text{sift-up}} [1, 2, 4, 5, 8]$</td>
+    </tr>
+  </tbody>
+</table>
 <p>At step 5, the new element $1$ is placed at index 4 and compared with its parent at index 1 (value $8$); since $1 < 8$ the pair is swapped, then compared with the root (value $2$); since $1 < 2$ another swap occurs, placing $1$ at the root.</p>
 <p><strong>Key Theorem.</strong> <em>Both</em> <code>insert</code> <em>and</em> <code>extract-min</code> <em>run in</em> $O(\log n)$ <em>time; building a heap from an arbitrary array of</em> $n$ <em>elements runs in</em> $O(n)$ <em>time.</em></p>
 <p><em>Proof sketch.</em> <code>insert</code> appends the new key and calls <code>sift-up</code>, which traverses at most $\lfloor\log_2 n\rfloor$ levels. <code>extract-min</code> removes the root, places the last element there, and calls <code>sift-down</code>, again bounded by the tree height $\lfloor\log_2 n\rfloor$. For <code>heapify</code>, one applies <code>sift-down</code> to every internal node starting from index $\lfloor n/2\rfloor - 1$ down to $0$; the geometric sum of work across levels yields $\sum_{k=0}^{\lfloor\log n\rfloor} \lceil n/2^{k+1} \rceil \cdot k = O(n)$. $\square$</p>

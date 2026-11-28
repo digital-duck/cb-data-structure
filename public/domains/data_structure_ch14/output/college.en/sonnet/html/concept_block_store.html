@@ -45,7 +45,32 @@ section:first-of-type{border-top:none;padding-top:0}
     <h2 id="block-store">Block Store</h2>
 <p>A <strong>block store</strong> models external memory (a disk or SSD) as an array of fixed-size blocks of $B$ bytes, each named by an integer index. A program cannot touch individual bytes on the device. It moves a whole block at a time between external memory and main memory. This matches real hardware, where one access costs far more than the computation on the data it brings in.</p>
 <p>The interface has four operations:</p>
-<p>| Operation | Effect | |---|---| | <code>read_block(i)</code> | Copy block $i$ into main memory and return it. | | <code>write_block(i, data)</code> | Overwrite block $i$ with <code>data</code> (exactly $B$ bytes). | | <code>place_block(data)</code> | Store <code>data</code> in a free block and return its new index. | | <code>free_block(i)</code> | Mark block $i$ reusable. |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Operation</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Effect</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>read_block(i)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Copy block $i$ into main memory and return it.</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>write_block(i, data)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Overwrite block $i$ with <code>data</code> (exactly $B$ bytes).</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>place_block(data)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Store <code>data</code> in a free block and return its new index.</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;"><code>free_block(i)</code></td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Mark block $i$ reusable.</td>
+    </tr>
+  </tbody>
+</table>
 <p>In the I/O model, cost is the number of block transfers (reads and writes). Computation in main memory is free. Reading $N$ contiguous bytes therefore costs $\lceil N/B \rceil$ transfers, not $N$.</p>
 <h3 id="worked-example">Worked example</h3>
 <p>Take $B = 4096$ bytes and store an array of $N = 1{,}000{,}000$ four-byte integers. Each block holds $4096/4 = 1024$ integers, so the array needs</p>

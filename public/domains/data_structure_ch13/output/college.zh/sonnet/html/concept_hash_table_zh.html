@@ -50,7 +50,47 @@ section:first-of-type{border-top:none;padding-top:0}
 <li>成功查找的期望时间同样为 $\Theta(1+\alpha)$。</li>
 <p>若保持 $m = \Theta(n)$，则 $\alpha = O(1)$，查找、插入、删除的期望时间均为 $O(1)$。</p>
 <p><strong>例题。</strong> 取 $m=7$，$h(k) = k \bmod 7$，依次插入键 $50, 700, 76, 85, 92, 73$：</p>
-<p>| 键 | $k \bmod 7$ | 槽位 | |---|---|---| | 50 | 1 | 1 | | 700 | 0 | 0 | | 76 | 6 | 6 | | 85 | 1 | 1（与 50 冲突） | | 92 | 1 | 1（再次冲突） | | 73 | 3 | 3 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">键</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$k \bmod 7$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">槽位</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">700</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">76</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">85</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1（与 50 冲突）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">92</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1（再次冲突）</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">73</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+  </tbody>
+</table>
 <p>最终槽位 1 的链为 $92 \to 85 \to 50$（新元素插在链头），其余槽位各有 0 或 1 个元素。此时 $n=6,\ m=7$，$\alpha \approx 0.86$。查找 85 时，先计算 $h(85)=1$，再沿链比较，只需 2 次比较。</p>
 <pre class="mermaid">graph LR
     A["键 85"] --> B["哈希函数 h(k)=k mod 7"]

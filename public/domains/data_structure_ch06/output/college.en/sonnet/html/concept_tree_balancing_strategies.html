@@ -55,7 +55,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Solution.</strong> The depth threshold is $\log_{3/2}(101) = \dfrac{\ln 101}{\ln 1.5} \approx \dfrac{4.615}{0.405} \approx 11.4$. Since $12 > 11.4$, the tree is too deep, so we climb from the new node to find the first ancestor that violates the $\tfrac23$ rule. Say the ancestor has size 30 and its child has size 21. Then $21/30 = 0.7 > 0.667$, so this ancestor is the scapegoat. We rebuild its 30-node subtree into a perfectly balanced shape in $O(30)$ time.</p>
 <p><strong>Why amortization works.</strong> After a rebuild, the subtree is perfectly balanced. For it to become $\tfrac23$-unbalanced again, many insertions must hit one side, which is $\Omega(\text{size})$ of them. Spreading the $O(\text{size})$ rebuild cost over those insertions adds only $O(1)$ per insertion per ancestor level, giving $O(\log n)$ amortized overall.</p>
 <p><strong>Choosing a strategy.</strong></p>
-<p>| Strategy | Guarantee | Extra data per node | |---|---|---| | Treap | Expected $O(\log n)$ | Random priority | | Scapegoat | Amortized $O(\log n)$ | None | | Red-black | Worst-case $O(\log n)$ | 1 color bit |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Strategy</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Guarantee</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Extra data per node</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Treap</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Expected $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Random priority</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Scapegoat</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Amortized $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">None</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Red-black</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Worst-case $O(\log n)$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1 color bit</td>
+    </tr>
+  </tbody>
+</table>
 <p>Use randomization when simplicity matters, partial rebuilding when memory is tight, and simulated multiway trees when strict worst-case latency is required.</p>
   </main>
   <footer class="spl-credit"><span class="spl-credit__meta">Open Data Structures (Python) — Ch6: Binary Trees (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>

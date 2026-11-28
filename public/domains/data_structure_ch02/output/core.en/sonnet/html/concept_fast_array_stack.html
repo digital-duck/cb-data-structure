@@ -43,7 +43,54 @@ $$\frac{c}{4} \;\leq\; n \;\leq\; c.$$
 <li>$\texttt{peek}()$: return $A[n-1]$ without modification.</li>
 <p>Each reallocation copies all $n$ elements, costing $\Theta(n)$ in the worst case. The central question is whether repeated calls remain efficient in aggregate.</p>
 <p><strong>Worked example.</strong> Start with $c = 1$, $n = 0$. Push the sequence $1, 2, 3, 4, 5$:</p>
-<p>| Step | Operation | $n$ | $c$ | Reallocate? | |------|-----------|-----|-----|-------------| | 1 | push(1) | 1 | 1 | no ($n < c$ after) — initial slot used | | 2 | push(2) | 2 | 2 | yes: $n=1=c$, double to $c=2$ | | 3 | push(3) | 3 | 4 | yes: $n=2=c$, double to $c=4$ | | 4 | push(4) | 4 | 4 | no | | 5 | push(5) | 5 | 8 | yes: $n=4=c$, double to $c=8$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Step</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Operation</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$n$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$c$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Reallocate?</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">push(1)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">no ($n < c$ after) — initial slot used</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">push(2)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes: $n=1=c$, double to $c=2$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">push(3)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes: $n=2=c$, double to $c=4$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">push(4)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">no</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">push(5)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">yes: $n=4=c$, double to $c=8$</td>
+    </tr>
+  </tbody>
+</table>
 <p>Total element-copy work across all reallocations: $1 + 2 + 4 = 7$, while the five pushes themselves cost $5$. The total work is $12$ for five operations, giving an empirical average of $2.4$ per operation.</p>
 <p><strong>Theorem (Amortized $O(1)$ per operation).</strong> Assign each element a <em>charge</em> of $3$ units when pushed. One unit pays for the push itself; the remaining two are banked. When a doubling reallocation copies $n$ elements, each of the $n/2$ elements inserted since the last doubling has banked exactly $2$ units, collectively covering the $n$ copy operations. A symmetric argument using a charge of $2$ units handles halving. Therefore, every push and pop runs in $O(1)$ <em>amortized</em> time, and the worst-case time for any sequence of $m$ operations is $O(m)$.</p>
 <p><strong>Lab cell.</strong></p>

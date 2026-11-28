@@ -56,7 +56,42 @@ $$h : U \to \{0, 1, \dots, m-1\}$$
 <p>For an integer key $k$, the division method is</p>
 $$h(k) = k \bmod m.$$
 <p>Let $m = 7$ and insert the keys $50, 700, 76, 85, 92$:</p>
-<p>| $k$ | $k \bmod 7$ | slot | |-----|-------------|------| | 50 | $50 - 49 = 1$ | 1 | | 700 | $700 - 700 = 0$ | 0 | | 76 | $76 - 70 = 6$ | 6 | | 85 | $85 - 84 = 1$ | 1 (collides with 50) | | 92 | $92 - 91 = 1$ | 1 (collides again) |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$k$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$k \bmod 7$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">slot</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">50</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$50 - 49 = 1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">700</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$700 - 700 = 0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">76</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$76 - 70 = 6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">6</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">85</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$85 - 84 = 1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1 (collides with 50)</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">92</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$92 - 91 = 1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1 (collides again)</td>
+    </tr>
+  </tbody>
+</table>
 <p>Three of the five keys land in slot 1. The cause is partly bad luck and partly structure in the data. Choosing $m$ well helps. A prime $m$ not close to a power of 2 is the standard advice. If $m = 2^p$, then $k \bmod m$ keeps only the low $p$ bits of $k$ and ignores all the others.</p>
 <p>For string keys, first convert the string to an integer. A common polynomial scheme is</p>
 $$h(s) = \left(\sum_{i=0}^{n-1} s_i \, b^{\,n-1-i}\right) \bmod m,$$

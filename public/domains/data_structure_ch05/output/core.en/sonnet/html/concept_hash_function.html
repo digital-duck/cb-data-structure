@@ -39,7 +39,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Worked Example.</strong> Let $U = \mathbb{Z}$ and $m = 7$. The <em>division method</em> defines</p>
 $$h(k) = k \bmod m.$$
 <p>For the key sequence $k \in \{14, 3, 22, 9\}$:</p>
-<p>| $k$ | $k \bmod 7$ | |-----|------------| | 14  | 0          | | 3   | 3          | | 22  | 1          | | 9   | 2          |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$k$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$k \bmod 7$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">14</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">22</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">9</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+    </tr>
+  </tbody>
+</table>
 <p>All four keys map to distinct buckets, so no collision occurs in this instance. Note that $k = 7$ and $k = 14$ would both map to bucket $0$, illustrating that collisions are unavoidable whenever $|U| > m$.</p>
 <p><strong>Key Theorem (Birthday Bound).</strong> If $n$ keys are inserted into a table of size $m$ using a perfectly uniform hash function, the probability that <em>at least one</em> collision occurs satisfies</p>
 $$\Pr[\text{collision}] \approx 1 - e^{-n(n-1)/(2m)}.$$

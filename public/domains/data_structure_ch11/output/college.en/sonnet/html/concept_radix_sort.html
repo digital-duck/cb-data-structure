@@ -58,7 +58,42 @@ $$T(n) = O\!\left(\frac{w}{d}\,(n + 2^d)\right).$$
 <p>In the tens pass, $802$ stays ahead of $2$ because both have tens digit $0$ and $802$ came first. The ones pass had already placed them in that order.</p>
 <h3 id="problem-solving-application-choosing-d">Problem-solving application: choosing $d$</h3>
 <p>Suppose you must sort $n = 10^6$ keys with $w = 32$ bits. Compare choices of $d$:</p>
-<p>| $d$ | passes $w/d$ | cost per pass $\approx n+2^d$ | total | |---|---|---|---| | 1 | 32 | $1.000\times10^6$ | $3.2\times10^7$ | | 8 | 4 | $1.000256\times10^6$ | $\approx 4.0\times10^6$ | | 16 | 2 | $1.065\times10^6$ | $\approx 2.1\times10^6$ | | 24 | “ | $1.7\times10^7$ | $\approx 2.3\times10^7$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$d$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">passes $w/d$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">cost per pass $\approx n+2^d$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">total</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">32</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1.000\times10^6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$3.2\times10^7$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">8</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1.000256\times10^6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\approx 4.0\times10^6$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">16</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1.065\times10^6$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\approx 2.1\times10^6$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">24</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">“</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$1.7\times10^7$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$\approx 2.3\times10^7$</td>
+    </tr>
+  </tbody>
+</table>
 <p>(For $d=24$, $\lceil 32/24\rceil = 2$ passes at about $1.7\times10^7$ each, so the total is about $3.4\times10^7$. Once $2^d$ exceeds $n$, it dominates.)</p>
 <p>The best choice is roughly $d \approx \log_2 n$, which keeps $2^d = O(n)$ while minimizing the number of passes. With $d = \log_2 n$:</p>
 $$T(n) = O\!\left(\frac{w\,n}{\log n}\right).$$

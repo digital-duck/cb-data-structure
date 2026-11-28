@@ -64,7 +64,36 @@ section:first-of-type{border-top:none;padding-top:0}
 <p>结果是一个黑结点带两个红孩子,对应 2-4 树中的一个 4-结点 $[10,20,30]$。</p>
 <h3 id="问题求解-插入后的修复规则">问题求解:插入后的修复规则</h3>
 <p>设新插入的红结点 $z$ 的父亲为红色(否则无需修复),看<strong>叔叔</strong>结点 $u$ 的颜色:</p>
-<p>| 情形 | 叔叔 $u$ | 操作 | 对应 2-4 树 | |---|---|---|---| | 1 | 红 | 父、叔染黑,祖父染红,令 $z$ 上移到祖父继续检查 | 4-结点分裂,中间键上升 | | 2 | 黑,$z$ 为"内侧"孩子 | 先对父旋转,化为情形 3 | 调整 3-结点内部的方向 | | 3 | 黑,$z$ 为"外侧"孩子 | 对祖父反向旋转,父染黑、祖父染红 | 键并入 3-结点,形成 4-结点 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">情形</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">叔叔 $u$</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">操作</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">对应 2-4 树</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">红</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">父、叔染黑,祖父染红,令 $z$ 上移到祖父继续检查</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4-结点分裂,中间键上升</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">黑,$z$ 为"内侧"孩子</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">先对父旋转,化为情形 3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">调整 3-结点内部的方向</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">黑,$z$ 为"外侧"孩子</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">对祖父反向旋转,父染黑、祖父染红</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">键并入 3-结点,形成 4-结点</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>练习</strong> 在上面得到的树(根 20 黑,10、30 红)中插入 5。判断应使用哪种情形,并画出结果。</p>
 <p><strong>解答</strong> 5 成为红结点 10 的左孩子,父亲 10 为红,叔叔 30 也为红,属情形 1:将 10、30 染黑,20 染红;再因 20 是根,将其染回黑色。结果根为黑、高度由 1 增至 2,黑高整体加 1,对应 2-4 树中 4-结点分裂、树增高一层。</p>
 <p>情形 1 至多沿路径上移 $O(\log n)$ 次,情形 2、3 合计至多旋转 2 次,因此插入的旋转次数是 $O(1)$,这也是红黑树在频繁更新场景中(如标准库的有序映射)被广泛采用的原因。</p>

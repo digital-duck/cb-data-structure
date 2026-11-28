@@ -57,7 +57,42 @@ section:first-of-type{border-top:none;padding-top:0}
 <p><strong>Reconstruction.</strong> To get the path to a reachable $j$, follow $p$ backward: $j, p[j], p[p[j]], \dots, r$, then reverse. If $d[j]=\infty$, no path exists.</p>
 <h3 id="worked-example">Worked Example</h3>
 <p>Take $V=\{1,\dots,6\}$ with edges $1\!-\!2,\ 1\!-\!3,\ 2\!-\!4,\ 3\!-\!4,\ 4\!-\!5$, and $r=1$. (Vertex 6 is isolated.)</p>
-<p>| Dequeued | Discovered | Queue after | |---|---|---| | 1 | 2, 3 (p=1, d=1) | 2, 3 | | 2 | 4 (p=2, d=2) | 3, 4 | | 3 | none (4 already seen) | 4 | | 4 | 5 (p=4, d=3) | 5 | | 5 | none | empty |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Dequeued</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Discovered</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Queue after</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2, 3 (p=1, d=1)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2, 3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">2</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4 (p=2, d=2)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3, 4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">none (4 already seen)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">4</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5 (p=4, d=3)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">5</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">none</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">empty</td>
+    </tr>
+  </tbody>
+</table>
 <p>Final: $p[2]=1,\ p[3]=1,\ p[4]=2,\ p[5]=4$. For $j=5$: $5 \to 4 \to 2 \to 1$, reversed gives $1,2,4,5$, a path of $d[5]=3$ edges. Vertex 6 keeps $d=\infty$, so it is unreachable.</p>
 <p>Note the path through 3 (also length 3) is equally short; $p[4]=2$ only reflects which vertex was dequeued first. Shortest paths need not be unique, but every path produced is shortest.</p>
 <h3 id="why-it-is-correct">Why It Is Correct</h3>

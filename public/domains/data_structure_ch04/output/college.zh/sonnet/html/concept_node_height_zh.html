@@ -52,7 +52,42 @@ $$\Pr[h(x)\ge r]=2^{-r},\qquad \Pr[h(x)=r]=2^{-(r+1)}.$$
 $$\mathbb{E}[h(x)]=\sum_{r\ge1}\Pr[h(x)\ge r]=\sum_{r\ge1}2^{-r}=1.$$
 <p>也就是说,平均每个节点只比底层多出 1 层,总空间期望为 $O(n)$。</p>
 <p><strong>例题。</strong> 设依次为元素 $x_1,\dots,x_5$ 抛硬币,结果如下(H 为正面,T 为反面):</p>
-<p>| 元素 | 抛掷序列 | $h(x)$ | |---|---|---| | $x_1$ | T | 0 | | $x_2$ | H T | 1 | | $x_3$ | T | 0 | | $x_4$ | H H H T | 3 | | $x_5$ | H T | 1 |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">元素</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">抛掷序列</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">$h(x)$</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$x_1$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">T</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$x_2$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">H T</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$x_3$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">T</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">0</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$x_4$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">H H H T</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">3</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$x_5$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">H T</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">1</td>
+    </tr>
+  </tbody>
+</table>
 <p>于是 $L_0=\{x_1,\dots,x_5\}$,$L_1=\{x_2,x_4,x_5\}$,$L_2=L_3=\{x_4\}$。注意 $x_4$ 的概率只有 $2^{-4}=\tfrac1{16}$,高节点稀少,但正是它们提供了"高速公路"。</p>
 <pre class="mermaid">graph BT
     A["L0: x1 x2 x3 x4 x5"]
